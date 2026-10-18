@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { authGuard } from '../../src/app/core/guards/auth.guard'; // 1. Import your authGuard
+import { authGuard } from './core/guards/auth.guard';
+import { rbacGuard } from './core/guards/rbac.guard';
 
 /**
  * Application Routes
@@ -41,6 +42,22 @@ export const routes: Routes = [
       {
         path: 'supplier-products',
         loadComponent: () => import('./features/suppliers/pages/suppliers.component').then(m => m.SuppliersComponent)
+      },
+      {
+        path: 'users',
+        loadComponent: () => import('./features/users/pages/users.component').then(m => m.UsersComponent),
+        canActivate: [authGuard, rbacGuard],
+        data: { requiredPermission: 'MANAGE_USERS' }
+      },
+      {
+        path: 'deletes-approval',
+        loadComponent: () => import('./features/users/pages/deletes-approval/deletes-approval.component').then(m => m.DeletesApprovalComponent),
+        canActivate: [authGuard, rbacGuard],
+        data: { requiredPermission: 'ACCESS_DELETES' }
+      },
+      {
+        path: 'deletes',
+        redirectTo: 'deletes-approval'
       },
       {
         path: 'customers',

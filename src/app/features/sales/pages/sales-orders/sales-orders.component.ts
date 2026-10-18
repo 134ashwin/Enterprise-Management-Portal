@@ -72,7 +72,7 @@ export class SalesOrdersComponent implements OnInit {
   ngOnInit(): void {
     this.fetchOrders();
   }
-
+    
   fetchOrders(): void {
     this.isLoading.set(true);
     this.salesService.getSalesOrders({ pageNumber: 1, pageSize: 50000 }).subscribe({

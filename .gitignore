@@ -46,3 +46,12 @@ Thumbs.db
 "css.lint.unknownAtRules": "ignore",
   "scss.lint.unknownAtRules": "ignore"
 }
+
+{
+  "files.exclude": {
+    "**/node_modules": true
+  },
+  "typescript.tsserver.exclude": [
+    "**/node_modules"
+  ]
+}

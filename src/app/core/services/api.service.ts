@@ -29,6 +29,10 @@ export class ApiService {
     return this.http.put<T>(`${this.baseUrl}/${url}`, body, this.defaultOptions);
   }
 
+  patch<T>(url: string, body: unknown): Observable<T> {
+    return this.http.patch<T>(`${this.baseUrl}/${url}`, body, this.defaultOptions);
+  }
+
   delete<T>(url: string): Observable<T> {
     return this.http.delete<T>(`${this.baseUrl}/${url}`, this.defaultOptions);
   }
