@@ -41,7 +41,7 @@ export class DashboardComponent {
   ]);
 
   navItems = signal<NavItem[]>([
-    { label: 'Dashboard', icon: 'fa-tachometer-alt', route: '/dashboard' },
+    //{ label: 'Dashboard', icon: 'fa-tachometer-alt', route: '/dashboard' },
     { label: 'Users', icon: 'fa-user', route: '/dashboard/users', permission: 'MANAGE_USERS' },
     { label: 'Brand', icon: 'fa-tag', route: '/dashboard/brand' },
     { label: 'Category', icon: 'fa-th-large', route: '/dashboard/category' },
