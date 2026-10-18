@@ -117,7 +117,7 @@ export class UsersComponent implements OnInit {
       },
       error: (err) => {
         console.error('Failed to load users:', err);
-        this.errorMessage.set('Could not fetch users from backend. Please verify the API is running.');
+       // this.errorMessage.set('Could not fetch users from backend. Please verify the API is running.');
         this.isLoading.set(false);
       }
     });
